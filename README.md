@@ -32,6 +32,18 @@ All traffic between zones is mediated by pfSense (see Project 1). Outbound
 internet access for both zones was deliberately scoped to DNS/HTTP/HTTPS only
 (package installs), not opened wholesale — see `docs/02-network-firewall.md`.
 
+**A note on IPs, if you're cross-referencing with Project 1:** both hosts are
+dual-homed. `10.10.10.150`/`.151` are Kali and Ubuntu's native,
+DHCP-assigned addresses on the untagged Management LAN — this is what the
+Wazuh agents actually register and report with, and what every screenshot
+in this repo shows. Each host *also* carries a manually-tagged VLAN
+sub-interface (`10.10.30.10` for Kali, `10.10.20.10` for Ubuntu) used for
+the zone-isolation testing in
+[soc-lab-infrastructure](https://github.com/sonmez-ozan/soc-lab-infrastructure).
+Same machines, two interfaces, two IPs — see that repo's
+[`docs/02-network-design.md`](https://github.com/sonmez-ozan/soc-lab-infrastructure/blob/main/docs/02-network-design.md)
+for the full dual-homing rationale.
+
 A rendered version of this architecture, including the full detect →
 respond chain, is at
 [`diagrams/soc-lab-wazuh-architecture.png`](./diagrams/soc-lab-wazuh-architecture.png).
