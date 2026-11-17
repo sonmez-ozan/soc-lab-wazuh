@@ -121,5 +121,5 @@ added separately — see each doc for the exact filenames expected.
 
 ## Related
 
-- Project 1: [soc-lab-infrastructure](../soc-lab-infrastructure) — network design, pfSense, VLAN segmentation
+- Project 1: [soc-lab-infrastructure](https://github.com/sonmez-ozan/soc-lab-infrastructure) — network design, pfSense, VLAN segmentation
 - Project 3 (next): Suricata (NIDS)
