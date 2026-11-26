@@ -107,3 +107,30 @@ Wazuh's rootcheck compares binary signatures against a known-rootkit
 database and occasionally flags legitimate system binaries after routine OS
 updates change them slightly. Unrelated to the attack simulation work;
 noted here so it isn't mistaken for a real compromise if it recurs.
+
+## 9. Disk full after the Proxmox migration (LVM logical volume didn't use the whole disk)
+
+After migrating Wazuh-Manager from VirtualBox to a physical Proxmox VE host,
+`wazuh-manager` failed at boot with:
+
+```
+ERROR: Could not write PID file 'var/run/wazuh-modulesd-1702.pid': No space left on device
+```
+
+`df -h` showed `/` at 99.9% of only 29GB, even though the imported virtual
+disk was 60GB. Not a Proxmox import bug — the LVM logical volume
+(`ubuntu-vg/ubuntu-lv`) had only ever been created at 29GB, leaving the rest
+of the volume group unallocated inside the guest. Fixed without touching
+the hypervisor at all:
+
+```bash
+sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
+sudo systemctl restart wazuh-manager
+```
+
+![wazuh-manager failed at boot: No space left on device](../screenshots/08-troubleshooting/01-disk-full-service-failed.png)
+![LVM extend + filesystem resize fixing it](../screenshots/08-troubleshooting/02-lvm-resize-fix.png)
+
+Full writeup of the physical migration:
+[soc-lab-infrastructure/docs/06-proxmox-migration.md](https://github.com/sonmez-ozan/soc-lab-infrastructure/blob/main/docs/06-proxmox-migration.md)
